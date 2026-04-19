@@ -18,6 +18,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.get("/test")
+def hello_world():
+    return "Hello Carlito. Be Okay! You'll find someone else."
+
+
 app.include_router(posts.router)
 app.include_router(users.router)
 app.include_router(auth.router)

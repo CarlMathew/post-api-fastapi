@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 from datetime import datetime
 from pydantic.types import conint
@@ -81,4 +81,4 @@ class TokenData(BaseModel):
 
 class Vote(BaseModel):
     post_id: int
-    dir: conint(le=1)  # 1 for upvote, 0 for remove vote
+    dir: int = Field(le=1)  # 1 for upvote, 0 for remove vote
